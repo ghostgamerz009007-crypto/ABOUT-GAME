@@ -33,11 +33,11 @@ const sampleGames = [
 ];
 const $ = s => document.querySelector(s);
 const grid = $("#gameGrid"), libraryGrid = $("#libraryGrid");
+const steamArtwork = {"Grand Theft Auto V":271590,"Portal 2":620,"The Witcher 3: Wild Hunt":292030,"Red Dead Redemption 2":1174180,"Life is Strange":319630,"God of War":1593500,"Tomb Raider":203160};
 let currentGames = sampleGames.map(normalizeGame), saved = JSON.parse(localStorage.getItem("gv-saved")||"[]").map(String), savedCache = JSON.parse(localStorage.getItem("gv-saved-games")||"{}"), apiKey = localStorage.getItem("gv-rawg-key")||"";
 let activeGenre = "all", activePlatform = "all", sortMode = "popular";
 function rememberSavedGame(g){ if(g) { savedCache[String(g.id)] = g; localStorage.setItem("gv-saved-games", JSON.stringify(savedCache)); } }
 function gameById(id){ return [...sampleGames,...currentGames].find(g=>String(g.id)===String(id)) || savedCache[String(id)]; }
-const steamArtwork = {"Grand Theft Auto V":271590,"Portal 2":620,"The Witcher 3: Wild Hunt":292030,"Red Dead Redemption 2":1174180,"Life is Strange":319630,"God of War":1593500,"Tomb Raider":203160};
 function normalizeGame(g){const x={...g,id:String(g.id)};const app=steamArtwork[x.name];if(!x.cover_image&&app)x.cover_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/library_600x900.jpg`;if(!x.background_image&&app)x.background_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/header.jpg`;return x;}
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
