@@ -46,12 +46,19 @@ const sampleGames = [
 ];
 const $ = s => document.querySelector(s);
 const grid = $("#gameGrid"), libraryGrid = $("#libraryGrid");
-const steamArtwork = {"Grand Theft Auto V":271590,"Portal 2":620,"The Witcher 3: Wild Hunt":292030,"Red Dead Redemption 2":1174180,"Life is Strange":319630,"God of War":1593500,"Tomb Raider":203160};
+const steamArtwork = {
+ "Grand Theft Auto V":271590,"Portal 2":620,"The Witcher 3: Wild Hunt":292030,"Red Dead Redemption 2":1174180,"Life is Strange":319630,"God of War":1593500,"Tomb Raider":203160,
+ "Roblox":null,"Counter-Strike 2":730,"Dota 2":570,"Elden Ring":1245620,"Cyberpunk 2077":1091500,"Baldur's Gate 3":1086940,"Hogwarts Legacy":990080,"Stardew Valley":413150,"Terraria":105600,"Hades":1145360,"Among Us":945360,"Left 4 Dead 2":550,"The Sims 4":1222670,"Fall Guys":1097150,"Rocket League":252950,"Apex Legends":1172470,"The Elder Scrolls V: Skyrim":489830,"Hollow Knight":367520,"Forza Horizon 5":1551360,"Resident Evil 4":2050650,"Sekiro: Shadows Die Twice":814380,"The Last of Us Part I":1888930,"Dead by Daylight":381210,
+ "Team Fortress 2":440,"Grand Theft Auto IV":12210,"Grand Theft Auto: San Andreas":12120,"Half-Life 2":220,"Portal":400,"Left 4 Dead":500,"Euro Truck Simulator 2":227300,"PUBG: BATTLEGROUNDS":578080,"Warframe":230410,"War Thunder":236390,"Rust":252490,"ARK: Survival Evolved":346110,"DayZ":221100,"Palworld":1623730,"Helldivers 2":553850,"Black Myth: Wukong":2358720,"Lethal Company":1966720,"Phasmophobia":739630,"Content Warning":2881650,"Valheim":892970,"No Man's Sky":275850,"Sea of Thieves":1172620,"The Forest":242760,"Sons Of The Forest":1326470,"Subnautica":264710,"Raft":648800,"Project Zomboid":108600,"Don't Starve Together":322330,"Factorio":427520,"Satisfactory":526870,"Cities: Skylines":255710,"Civilization VI":289070,"Age of Empires II: Definitive Edition":813780,"Mount & Blade II: Bannerlord":261550,"HITMAN World of Assassination":1659040,"Dying Light":239140,"Metro Exodus":412020,"DOOM Eternal":782330,"The Elder Scrolls Online":306130,"Fallout 4":377160,"Fallout: New Vegas":22380,"Terraria":105600,"Risk of Rain 2":632360,"Slay the Spire":646570,"Celeste":504230,"Cuphead":268910,"Undertale":391540,"INSIDE":304430,"Disco Elysium":632360,"It Takes Two":1426210,"A Way Out":1222700,"BattleBit Remastered":671860
+};
+const communityArtwork = {
+ "Roblox":"roblox.com","Battlegrounds Mobile India (BGMI)":"battlegroundsmobileindia.com","PUBG MOBILE":"pubgmobile.com","Fortnite":"fortnite.com","VALORANT":"playvalorant.com","Garena Free Fire":"ff.garena.com","Call of Duty: Warzone":"callofduty.com","Genshin Impact":"genshin.hoyoverse.com","League of Legends":"leagueoflegends.com","Overwatch 2":"overwatch.blizzard.com","Mobile Legends: Bang Bang":"mobilelegends.com","eFootball":"konami.com"
+};
 let currentGames = sampleGames.map(normalizeGame), saved = JSON.parse(localStorage.getItem("gv-saved")||"[]").map(String), savedCache = JSON.parse(localStorage.getItem("gv-saved-games")||"{}"), apiKey = localStorage.getItem("gv-rawg-key")||"";
 let activeGenre = "all", activePlatform = "all", sortMode = "popular";
 function rememberSavedGame(g){ if(g) { savedCache[String(g.id)] = g; localStorage.setItem("gv-saved-games", JSON.stringify(savedCache)); } }
 function gameById(id){ return [...sampleGames,...currentGames].find(g=>String(g.id)===String(id)) || savedCache[String(id)]; }
-function normalizeGame(g){const x={...g,id:String(g.id)};const app=steamArtwork[x.name];if(!x.cover_image&&app)x.cover_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/library_600x900.jpg`;if(!x.background_image&&app)x.background_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/header.jpg`;return x;}
+function normalizeGame(g){const x={...g,id:String(g.id)};const app=steamArtwork[x.name];if(!x.cover_image&&app)x.cover_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/library_600x900.jpg`;if(!x.background_image&&app)x.background_image=`https://cdn.akamai.steamstatic.com/steam/apps/${app}/header.jpg`;const domain=communityArtwork[x.name];if(!x.cover_image&&domain)x.cover_image=`https://www.google.com/s2/favicons?domain=${domain}&sz=256`;if(!x.background_image&&x.cover_image)x.background_image=x.cover_image;return x;}
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -76,7 +83,7 @@ async function searchGames(q){
   const res=await fetch(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=english&cc=US`);
   if(res.ok){const data=await res.json();steamGames=(data.items||[]).filter(x=>x.type==="game"||!x.type).map(x=>({
    id:"steam-"+x.id,name:x.name,released:"",rating:0,genres:["Steam game"],platforms:["PC"],
-   cover_image:x.tiny_image||`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/library_600x900.jpg`,
+   cover_image:`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/library_600x900.jpg`,
    background_image:`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/header.jpg`,
    description:"Steam catalogue result. Open the Steam store page for current description, system requirements and availability.",
    website:`https://store.steampowered.com/app/${x.id}/`,steam_appid:x.id
