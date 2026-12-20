@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GameVerse — discover games, explore their stories, ratings, platforms and screenshots." />
+  <title>GameVerse — Discover Your Next Favorite Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GameVerse home"><span class="brand-icon">✦</span><span>GAME<span>VERSE</span></span></a>
+    <nav><a href="#discover" class="nav-link active">Discover</a><a href="#trending" class="nav-link">Trending</a><a href="#library" class="nav-link">My library</a></nav>
+    <div class="top-actions">
+      <button class="icon-button" id="themeButton" title="Change theme" aria-label="Change theme">◐</button>
+      <button class="icon-button" id="settingsButton" title="API settings" aria-label="API settings">⚙</button>
+      <button class="avatar" title="Your profile">G</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR GAMING UNIVERSE</div>
+        <h1>Find your next<br><span>great adventure.</span></h1>
+        <p>Explore worlds, uncover stories, and discover the games you'll love.</p>
+        <form id="searchForm" class="search-box">
+          <span class="search-symbol">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search any game..." autocomplete="off" aria-label="Search games" />
+          <button type="submit">Search <span>↗</span></button>
+        </form>
+        <div class="quick-search"><span>Popular:</span><button data-search="Elden Ring">Elden Ring</button><button data-search="Minecraft">Minecraft</button><button data-search="Cyberpunk 2077">Cyberpunk 2077</button></div>
+      </div>
+      <div class="hero-art" aria-label="Featured game artwork">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-game-card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=85" alt="Gaming setup with glowing lights" />
+          <div class="hero-card-shade"></div>
+          <div class="hero-card-label"><span>THE NEXT LEVEL</span><strong>Adventure<br>starts here.</strong></div>
+          <div class="floating-chip">✦ &nbsp; DISCOVER MORE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="trending">
+      <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Trending games</h2><p class="section-subtitle">A few worlds worth getting lost in.</p></div><button class="text-button" id="viewAll">Explore all games <span>↗</span></button></div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature-icon">⌘</div><div><strong>Your next favorite is out there.</strong><p>Search a title to uncover its story, ratings, release date, platforms and more.</p></div>
+      <a href="#discover">Start exploring <span>↗</span></a>
+    </section>
+
+    <section class="content-section library-section" id="library">
+      <div class="section-heading"><div><div class="eyebrow">SAVED FOR LATER</div><h2>Your library</h2><p class="section-subtitle">Keep the games you want to come back to.</p></div></div>
+      <div class="library-empty" id="libraryEmpty"><span>♡</span><strong>Your library is waiting</strong><p>Save a game by tapping the heart on any game card.</p></div>
+      <div class="game-grid" id="libraryGrid"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon">✦</span><span>GAME<span>VERSE</span></span></a><p>Made for curious players. <span>© 2025 GameVerse</span></p></footer>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><button class="close-button" data-close="detailModal" aria-label="Close">×</button><div id="detailContent"></div></section></div>
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="close-button" data-close="settingsModal" aria-label="Close">×</button><div class="eyebrow">MAKE IT YOURS</div><h2 id="settingsTitle">Appearance & settings</h2><p class="modal-intro">Choose a color theme for your GameVerse experience.</p><div class="theme-options">
+    <button class="theme-choice" data-theme="violet"><i class="swatch violet"></i><span>Neon violet</span><b>✓</b></button>
+    <button class="theme-choice" data-theme="blue"><i class="swatch blue"></i><span>Ocean blue</span><b>✓</b></button>
+    <button class="theme-choice" data-theme="green"><i class="swatch green"></i><span>Matrix green</span><b>✓</b></button>
+    <button class="theme-choice" data-theme="rose"><i class="swatch rose"></i><span>Ruby rose</span><b>✓</b></button>
+    <button class="theme-choice" data-theme="sunset"><i class="swatch sunset"></i><span>Sunset</span><b>✓</b></button>
+    <button class="theme-choice" data-theme="light"><i class="swatch light"></i><span>Clean light</span><b>✓</b></button>
+  </div><div class="settings-divider"></div><h3>Live game search</h3><p class="modal-intro">Connect a RAWG API key to search its game database. Your key stays in this browser.</p><label class="field-label" for="apiKey">RAWG API key</label><input id="apiKey" class="api-input" type="password" placeholder="Paste your RAWG API key" /><div class="settings-actions"><a href="https://rawg.io/apidocs" target="_blank" rel="noreferrer">Get a free API key ↗</a><button id="saveKey">Save key</button></div><p class="tiny-note" id="keyStatus">Without a key, you can explore the included sample games.</p></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
