@@ -29,7 +29,20 @@ const sampleGames = [
  {"id":"steam-2050650","name":"Resident Evil 4","released":"2023-03-24","rating":4.4,"genres":["Horror","Action"],"platforms":["PC","PlayStation 4","PlayStation 5","Xbox Series X"],"cover_image":"https://cdn.akamai.steamstatic.com/steam/apps/2050650/library_600x900.jpg","background_image":"https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg","description":"Survive a tense action-horror mission as Leon searches for the president's daughter.","website":"https://store.steampowered.com/app/2050650/"},
  {"id":"steam-814380","name":"Sekiro: Shadows Die Twice","released":"2019-03-22","rating":4.4,"genres":["Action","Soulslike"],"platforms":["PC","PlayStation 4","Xbox One"],"cover_image":"https://cdn.akamai.steamstatic.com/steam/apps/814380/library_600x900.jpg","background_image":"https://cdn.akamai.steamstatic.com/steam/apps/814380/header.jpg","description":"Master challenging sword combat as a shinobi seeking to rescue his kidnapped lord.","website":"https://store.steampowered.com/app/814380/"},
  {"id":"steam-1888930","name":"The Last of Us Part I","released":"2023-03-28","rating":4.2,"genres":["Action","Adventure"],"platforms":["PC","PlayStation 5"],"cover_image":"https://cdn.akamai.steamstatic.com/steam/apps/1888930/library_600x900.jpg","background_image":"https://cdn.akamai.steamstatic.com/steam/apps/1888930/header.jpg","description":"A cinematic survival story following Joel and Ellie across a dangerous post-pandemic world.","website":"https://store.steampowered.com/app/1888930/"},
- {"id":"steam-381210","name":"Dead by Daylight","released":"2016-06-14","rating":4,"genres":["Horror","Multiplayer"],"platforms":["PC","PlayStation","Xbox","Nintendo Switch"],"cover_image":"https://cdn.akamai.steamstatic.com/steam/apps/381210/library_600x900.jpg","background_image":"https://cdn.akamai.steamstatic.com/steam/apps/381210/header.jpg","description":"Four survivors try to escape a deadly trial while one player hunts them as the killer.","website":"https://store.steampowered.com/app/381210/"}
+ {"id":"steam-381210","name":"Dead by Daylight","released":"2016-06-14","rating":4,"genres":["Horror","Multiplayer"],"platforms":["PC","PlayStation","Xbox","Nintendo Switch"],"cover_image":"https://cdn.akamai.steamstatic.com/steam/apps/381210/library_600x900.jpg","background_image":"https://cdn.akamai.steamstatic.com/steam/apps/381210/header.jpg","description":"Four survivors try to escape a deadly trial while one player hunts them as the killer.","website":"https://store.steampowered.com/app/381210/"},
+ {id:"community-roblox",name:"Roblox",released:"2006-09-01",rating:4.4,genres:["Sandbox","Multiplayer"],platforms:["Windows","macOS","iOS","Android","Xbox","PlayStation"],description:"A massive online platform where players create, share and play millions of user-made experiences, from role-play worlds to obstacle courses and simulators.",whyPopular:"Its creator community publishes a huge variety of experiences, so there is always something new to play with friends.",website:"https://www.roblox.com/"},
+ {id:"community-bgmi",name:"Battlegrounds Mobile India (BGMI)",released:"2021-07-02",rating:4.2,genres:["Battle Royale","Shooter"],platforms:["Android","iOS"],description:"A mobile battle royale game where players parachute onto an island, collect equipment and compete to be the last player or squad standing.",whyPopular:"A major mobile battle-royale title in India, known for squad play, competitive events and esports tournaments.",website:"https://www.battlegroundsmobileindia.com/"},
+ {id:"community-pubgm",name:"PUBG MOBILE",released:"2018-03-19",rating:4.2,genres:["Battle Royale","Shooter"],platforms:["Android","iOS"],description:"A mobile battle royale shooter featuring large maps, team modes, vehicles and survival-focused matches.",whyPopular:"Its accessible mobile battle royale format, frequent collaborations and global competitive scene have built a large player community.",website:"https://www.pubgmobile.com/"},
+ {id:"community-fortnite",name:"Fortnite",released:"2017-07-25",rating:4.3,genres:["Battle Royale","Action"],platforms:["PC","PlayStation","Xbox","Nintendo Switch","Android"],description:"A free-to-play game with battle royale, creative experiences and frequent live events. Build, compete or explore player-made islands.",whyPopular:"Frequent seasonal updates, crossovers, creator-made islands and social events keep its community active.",website:"https://www.fortnite.com/"},
+ {id:"community-valorant",name:"VALORANT",released:"2020-06-02",rating:4.3,genres:["Shooter","Competitive"],platforms:["PC","PlayStation 5","Xbox Series X"],description:"A tactical 5v5 shooter where precise gunplay combines with agents who have distinctive abilities.",whyPopular:"Its competitive ranked mode, team strategy and international esports scene made it a major tactical shooter.",website:"https://playvalorant.com/"},
+ {id:"community-freefire",name:"Garena Free Fire",released:"2017-12-04",rating:4.1,genres:["Battle Royale","Shooter"],platforms:["Android","iOS"],description:"A fast-paced mobile battle royale where players loot, use character abilities and fight to survive compact matches.",whyPopular:"Short matches and broad mobile accessibility helped it become especially popular in mobile-first gaming markets.",website:"https://ff.garena.com/"},
+ {id:"community-warzone",name:"Call of Duty: Warzone",released:"2020-03-10",rating:4.0,genres:["Battle Royale","Shooter"],platforms:["PC","PlayStation 4","PlayStation 5","Xbox One","Xbox Series X"],description:"A free-to-play Call of Duty battle royale experience focused on squad combat, weapons and large-scale survival.",whyPopular:"It brings the familiar Call of Duty gunplay into large squad-based battle royale matches.",website:"https://www.callofduty.com/warzone"},
+ {id:"community-genshin",name:"Genshin Impact",released:"2020-09-28",rating:4.3,genres:["RPG","Adventure"],platforms:["PC","PlayStation 5","iOS","Android"],description:"An open-world action RPG where you explore Teyvat, solve puzzles and build a party of characters with elemental abilities.",whyPopular:"Its expansive world, regular story updates, character collecting and cross-platform play attract a large global audience.",website:"https://genshin.hoyoverse.com/"},
+ {id:"community-lol",name:"League of Legends",released:"2009-10-27",rating:4.1,genres:["MOBA","Strategy"],platforms:["PC","macOS"],description:"A 5v5 multiplayer online battle arena where teams choose champions, work together and destroy the enemy nexus.",whyPopular:"A long-running competitive game with a huge champion roster and one of the world's largest esports ecosystems.",website:"https://www.leagueoflegends.com/"},
+ {id:"community-overwatch",name:"Overwatch 2",released:"2022-10-04",rating:3.8,genres:["Shooter","Team-based"],platforms:["PC","PlayStation 4","PlayStation 5","Xbox","Nintendo Switch"],description:"A team-based hero shooter where players choose characters with different roles and abilities to complete objective-based matches.",whyPopular:"Distinct heroes, team combinations and fast objective matches give it a recognizable team-shooter identity.",website:"https://overwatch.blizzard.com/"},
+ {id:"community-mk",name:"Mobile Legends: Bang Bang",released:"2016-07-14",rating:4.0,genres:["MOBA","Strategy"],platforms:["Android","iOS"],description:"A mobile 5v5 MOBA with lane-based battles, hero roles and quick competitive matches.",whyPopular:"Quick mobile matches and an active regional esports scene have made it especially popular across Southeast Asia.",website:"https://www.mobilelegends.com/"},
+ {id:"community-efootball",name:"eFootball",released:"2021-09-30",rating:3.6,genres:["Sports","Simulation"],platforms:["PC","PlayStation","Xbox","iOS","Android"],description:"A free-to-play football game where you build a squad and compete in football matches and online events.",whyPopular:"Its recognizable football clubs, players and online competitions appeal to football fans.",website:"https://www.konami.com/efootball/"},
+ {id:"community-amongus",name:"Among Us",released:"2018-11-16",rating:3.9,genres:["Party","Social Deduction"],platforms:["PC","Android","iOS","Nintendo Switch","PlayStation","Xbox"],description:"Work as a crew to complete tasks while trying to identify the impostors secretly sabotaging the team.",whyPopular:"Simple social deduction rules make it easy to play with friends, streamers and groups.",website:"https://www.innersloth.com/games/among-us/"}
 ];
 const $ = s => document.querySelector(s);
 const grid = $("#gameGrid"), libraryGrid = $("#libraryGrid");
@@ -55,29 +68,24 @@ function toggleSave(id){id=String(id);const game=gameById(id);if(game)rememberSa
 async function searchGames(q){
  q=q.trim();if(!q){currentGames=[...sampleGames].map(normalizeGame);renderGenreOptions();renderGames();return;}
  activeGenre="all";activePlatform="all";$("#searchInput").value=q;
- grid.innerHTML='<div class="loading"><div class="spinner"></div>Searching all Steam games...</div>';
+ grid.innerHTML='<div class="loading"><div class="spinner"></div>Searching Steam and the GameVerse catalogue...</div>';
  document.querySelector("#trending").scrollIntoView({behavior:"smooth"});
+ const local=[...sampleGames].filter(g=>g.name.toLowerCase().includes(q.toLowerCase()));
+ let steamGames=[];
  try{
   const res=await fetch(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=english&cc=US`);
-  if(!res.ok)throw new Error("Steam search unavailable");
-  const data=await res.json();
-  const items=data.items||[];
-  const steamGames=items.filter(x=>x.type==="game"||!x.type).map(x=>({
+  if(res.ok){const data=await res.json();steamGames=(data.items||[]).filter(x=>x.type==="game"||!x.type).map(x=>({
    id:"steam-"+x.id,name:x.name,released:"",rating:0,genres:["Steam game"],platforms:["PC"],
    cover_image:x.tiny_image||`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/library_600x900.jpg`,
    background_image:`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/header.jpg`,
-   description:"Steam catalogue result. Open the game to view its Steam store page and available details.",
+   description:"Steam catalogue result. Open the Steam store page for current description, system requirements and availability.",
    website:`https://store.steampowered.com/app/${x.id}/`,steam_appid:x.id
-  }));
-  currentGames=steamGames.map(normalizeGame);
-  renderGenreOptions();renderGames();
-  if(!steamGames.length)toast("No Steam games found. Try another letter or title.");
- }catch(e){
-  const local=[...sampleGames,...currentGames].filter((g,i,a)=>a.findIndex(x=>String(x.id)===String(g.id))===i)
-   .filter(g=>g.name.toLowerCase().includes(q.toLowerCase())||String(g.description||"").toLowerCase().includes(q.toLowerCase()));
-  currentGames=local.map(normalizeGame);renderGenreOptions();renderGames();
-  if(!local.length)toast("Steam search could not connect. Check your internet and try again.");
- }
+  }));}
+ }catch(e){/* Keep cross-platform catalogue matches available if Steam cannot be reached. */}
+ const merged=[...local,...steamGames];
+ currentGames=merged.filter((g,i,arr)=>arr.findIndex(x=>String(x.id)===String(g.id))===i).map(normalizeGame);
+ renderGenreOptions();renderGames();
+ if(!currentGames.length)toast("No matching games found. Try another title.");
 }
 let searchTypingTimer;
 $("#searchInput").addEventListener("input",e=>{
