@@ -33,7 +33,7 @@
           <input id="searchInput" type="search" placeholder="Search any game..." autocomplete="off" aria-label="Search games" />
           <button type="submit">Search <span>↗</span></button>
         </form>
-        <div class="quick-search"><span>Popular:</span><button data-search="Elden Ring">Elden Ring</button><button data-search="Minecraft">Minecraft</button><button data-search="Cyberpunk 2077">Cyberpunk 2077</button></div>
+        <div class="quick-search"><span>Popular:</span><button data-search="Elden Ring">Elden Ring</button><button data-search="Minecraft">Minecraft</button><button data-search="Cyberpunk 2077">Cyberpunk 2077</button><button data-search="Baldur Gate 3">Baldur’s Gate 3</button></div><div class="hero-trust"><span>✦ Game ratings</span><span>⌘ Platform details</span><span>♡ Personal library</span></div>
       </div>
       <div class="hero-art" aria-label="Featured game artwork">
         <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
@@ -47,7 +47,7 @@
     </section>
 
     <section class="content-section" id="trending">
-      <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Trending games</h2><p class="section-subtitle">A few worlds worth getting lost in.</p></div><div class="game-tools"><label class="sr-only" for="genreFilter">Filter by genre</label><select id="genreFilter" aria-label="Filter games by genre"><option value="all">All genres</option></select><button class="text-button" id="viewAll">Refresh trending <span>↗</span></button></div></div>
+      <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Trending games</h2><p class="section-subtitle">A few worlds worth getting lost in.</p></div><div class="game-tools"><label class="sr-only" for="genreFilter">Filter by genre</label><select id="genreFilter" aria-label="Filter by genre"><option value="all">All genres</option></select><label class="sr-only" for="platformFilter">Filter by platform</label><select id="platformFilter" aria-label="Filter by platform"><option value="all">All platforms</option></select><label class="sr-only" for="sortFilter">Sort games</label><select id="sortFilter" aria-label="Sort games"><option value="popular">Popular</option><option value="rating">Top rated</option><option value="newest">Newest</option><option value="name">A–Z</option></select><button class="text-button" id="resetFilters">Reset</button><button class="text-button" id="viewAll">Refresh <span>↻</span></button></div></div>
       <div class="game-grid" id="gameGrid"></div>
     </section>
 
@@ -73,7 +73,7 @@
     <button class="theme-choice" data-theme="rose"><i class="swatch rose"></i><span>Ruby rose</span><b>✓</b></button>
     <button class="theme-choice" data-theme="sunset"><i class="swatch sunset"></i><span>Sunset</span><b>✓</b></button>
     <button class="theme-choice" data-theme="light"><i class="swatch light"></i><span>Clean light</span><b>✓</b></button>
-  </div><div class="settings-divider"></div><h3>Live game search</h3><p class="modal-intro">Connect a RAWG API key to search its game database. Your key stays in this browser.</p><label class="field-label" for="apiKey">RAWG API key</label><input id="apiKey" class="api-input" type="password" placeholder="Paste your RAWG API key" /><div class="settings-actions"><a href="https://rawg.io/apidocs" target="_blank" rel="noreferrer">Get a free API key ↗</a><button id="saveKey">Save key</button></div><p class="tiny-note" id="keyStatus">Without a key, you can explore the included sample games.</p></section></div>
+  </div><div class="settings-divider"></div><h3>Live game search</h3><p class="modal-intro">Connect a free RAWG API key to unlock worldwide game search, live trending lists, full descriptions, ratings and platform details. Your key stays in this browser.</p><label class="field-label" for="apiKey">RAWG API key</label><input id="apiKey" class="api-input" type="password" placeholder="Paste your RAWG API key" /><div class="settings-actions"><a href="https://rawg.io/apidocs" target="_blank" rel="noreferrer">Get a free API key ↗</a><button id="saveKey">Save key</button></div><p class="tiny-note" id="keyStatus">Without a key, you can explore the included sample games.</p></section></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
