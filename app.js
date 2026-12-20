@@ -52,7 +52,39 @@ function closeModal(id){const el=$("#"+id);el.classList.remove("open");el.setAtt
 async function detail(g){if(apiKey&&(!g.description_raw||!g.platforms?.length)){try{const r=await fetch(`https://api.rawg.io/api/games/${encodeURIComponent(g.id)}?key=${encodeURIComponent(apiKey)}`);if(r.ok)g={...g,...await r.json()};}catch(e){}}const platforms=(g.platforms||[]).map(p=>typeof p==="string"?p:(p.platform?.name||p.name)).filter(Boolean);const genres=(g.genres||[]).map(x=>typeof x==="string"?x:x.name).filter(Boolean);const released=g.released?new Date(g.released+"T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"Not announced";$("#detailContent").innerHTML=`<div class="detail-hero"><img src="${esc(g.background_image||g.cover_image||"")}" alt="${esc(g.name)} artwork"><div class="detail-heading"><div class="eyebrow">${esc(genres.join(" · ")||"GAME DISCOVERY")}</div><h2 id="detailTitle">${esc(g.name)}</h2></div></div><div class="detail-body"><div class="detail-stats"><div class="stat">★ Rating <b>${Number(g.rating||0).toFixed(1)} / 5</b></div><div class="stat">Release <b>${esc(released)}</b></div><div class="stat">Metacritic <b>${g.metacritic??"N/A"}</b></div></div><h3>About this game</h3><p>${esc(g.description_raw||g.description||"A game worth discovering. Connect a RAWG API key for expanded descriptions and more detailed game information.")}</p><h3>Platforms</h3><div class="platform-list">${platforms.length?platforms.map(p=>`<span>${esc(p)}</span>`).join(""):"<span>Platform information unavailable</span>"}</div><h3>Why players know it</h3><p>${g.ratings_count?`${Number(g.ratings_count).toLocaleString()} community ratings on RAWG. `:""}${g.added?`${Number(g.added).toLocaleString()} RAWG player libraries. `:""}${g.metacritic?`Metacritic score: ${g.metacritic}/100. `:""}These are review and community signals, not live player counts.</p><h3>Where to get it</h3><div class="platform-list"><a href="https://store.steampowered.com/search/?term=${encodeURIComponent(g.name)}" target="_blank" rel="noreferrer">Search Steam ↗</a><a href="https://www.google.com/search?q=${encodeURIComponent(g.name+" official game store")}" target="_blank" rel="noreferrer">Find official stores ↗</a></div><p class="tiny-note">Only download from official stores or the game publisher. Availability varies by device and country.</p>${g.website?`<p><a style="color:var(--accent)" href="${esc(g.website)}" target="_blank" rel="noreferrer">Official website ↗</a></p>`:""}<button class="search-box" style="margin-top:22px;width:100%;justify-content:center;color:var(--accent);font-weight:700" id="detailSave">${saved.includes(String(g.id))?"♥ Saved to your library":"♡ Save to my library"}</button></div>`;
 $("#detailSave").addEventListener("click",()=>toggleSave(g.id));openModal("detailModal")}
 function toggleSave(id){id=String(id);const game=gameById(id);if(game)rememberSavedGame(game);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("gv-saved",JSON.stringify(saved));renderGames();renderLibrary();const b=$("#detailSave");if(b)b.textContent=saved.includes(String(id))?"♥ Saved to your library":"♡ Save to my library";toast(saved.includes(id)?"Added to your library":"Removed from your library")}
-async function searchGames(q){if(!q.trim()){toast("Type a game title to search.");return;}activeGenre="all";activePlatform="all";$("#searchInput").value=q;grid.innerHTML='<div class="loading"><div class="spinner"></div>Searching the game universe...</div>';document.querySelector("#trending").scrollIntoView({behavior:"smooth"});if(!apiKey){const found=[...sampleGames,...currentGames].filter((g,i,a)=>a.findIndex(x=>String(x.id)===String(g.id))===i).filter(g=>g.name.toLowerCase().includes(q.toLowerCase())||String(g.description||"").toLowerCase().includes(q.toLowerCase())||(g.genres||[]).some(x=>String(x).toLowerCase().includes(q.toLowerCase()))||(g.platforms||[]).some(x=>String(x).toLowerCase().includes(q.toLowerCase())));currentGames=found.map(normalizeGame);renderGenreOptions();renderGames();if(!found.length)toast("No local match. Add a RAWG API key for the full game database.");return}try{const res=await fetch(`https://api.rawg.io/api/games?key=${encodeURIComponent(apiKey)}&search=${encodeURIComponent(q)}&page_size=20`);if(!res.ok)throw new Error("API request failed");const data=await res.json();const results=data.results||[];const details=await Promise.all(results.slice(0,12).map(async g=>{try{const r=await fetch(`https://api.rawg.io/api/games/${g.id}?key=${encodeURIComponent(apiKey)}`);return r.ok?await r.json():g}catch{return g}}));currentGames=details.map(normalizeGame);renderGenreOptions();renderGames();if(!details.length)toast("No games found for that search.")}catch(e){grid.innerHTML='<div class="no-results">Could not load results. Check your internet connection and RAWG API key.</div>';toast("Search failed. Check your API key.")}}
+async function searchGames(q){
+ q=q.trim();if(!q){currentGames=[...sampleGames].map(normalizeGame);renderGenreOptions();renderGames();return;}
+ activeGenre="all";activePlatform="all";$("#searchInput").value=q;
+ grid.innerHTML='<div class="loading"><div class="spinner"></div>Searching all Steam games...</div>';
+ document.querySelector("#trending").scrollIntoView({behavior:"smooth"});
+ try{
+  const res=await fetch(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(q)}&l=english&cc=US`);
+  if(!res.ok)throw new Error("Steam search unavailable");
+  const data=await res.json();
+  const items=data.items||[];
+  const steamGames=items.filter(x=>x.type==="game"||!x.type).map(x=>({
+   id:"steam-"+x.id,name:x.name,released:"",rating:0,genres:["Steam game"],platforms:["PC"],
+   cover_image:x.tiny_image||`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/library_600x900.jpg`,
+   background_image:`https://cdn.akamai.steamstatic.com/steam/apps/${x.id}/header.jpg`,
+   description:"Steam catalogue result. Open the game to view its Steam store page and available details.",
+   website:`https://store.steampowered.com/app/${x.id}/`,steam_appid:x.id
+  }));
+  currentGames=steamGames.map(normalizeGame);
+  renderGenreOptions();renderGames();
+  if(!steamGames.length)toast("No Steam games found. Try another letter or title.");
+ }catch(e){
+  const local=[...sampleGames,...currentGames].filter((g,i,a)=>a.findIndex(x=>String(x.id)===String(g.id))===i)
+   .filter(g=>g.name.toLowerCase().includes(q.toLowerCase())||String(g.description||"").toLowerCase().includes(q.toLowerCase()));
+  currentGames=local.map(normalizeGame);renderGenreOptions();renderGames();
+  if(!local.length)toast("Steam search could not connect. Check your internet and try again.");
+ }
+}
+let searchTypingTimer;
+$("#searchInput").addEventListener("input",e=>{
+ clearTimeout(searchTypingTimer);const q=e.target.value;
+ if(!q.trim()){currentGames=[...sampleGames].map(normalizeGame);renderGenreOptions();renderGames();return;}
+ searchTypingTimer=setTimeout(()=>searchGames(q),250);
+});
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchGames($("#searchInput").value)});
 document.addEventListener("click",e=>{const quick=e.target.closest("[data-search]");if(quick)searchGames(quick.dataset.search);const save=e.target.closest("[data-save]");if(save){e.stopPropagation();toggleSave(save.dataset.save);return}const card=e.target.closest(".game-card");if(card){const g=gameById(card.dataset.id);if(g)detail(g)}const close=e.target.closest("[data-close]");if(close)closeModal(close.dataset.close);if(e.target.classList.contains("modal-backdrop"))closeModal(e.target.id)});
 $("#settingsButton").addEventListener("click",()=>{ $("#apiKey").value=apiKey;$("#keyStatus").textContent=apiKey?"An API key is saved in this browser.":"Without a key, you can explore the included sample games.";openModal("settingsModal")});
