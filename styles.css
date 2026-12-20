@@ -13,8 +13,8 @@
 
 .footer-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.footer-meta p{margin:4px 0}.visit-counter{color:var(--accent);font-weight:700}.visit-counter strong{color:var(--text);font-variant-numeric:tabular-nums}@media(max-width:620px){.footer-meta{align-items:flex-end}.footer-meta p{font-size:9px}}
 
-/* Floating visit counter in the bottom-right corner */
-.footer-meta{position:fixed;right:18px;bottom:18px;z-index:1000;align-items:center;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+/* Floating visit counter in the top-right corner */
+.footer-meta{position:fixed;right:18px;top:18px;bottom:auto;z-index:1000;align-items:center;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .footer-meta>p:not(.visit-counter){display:none}
 .visit-counter{margin:0!important;font-size:12px;white-space:nowrap}
-@media(max-width:620px){.footer-meta{right:12px;bottom:12px;padding:9px 12px}.visit-counter{font-size:11px}}
+@media(max-width:620px){.footer-meta{right:12px;top:12px;bottom:auto;padding:9px 12px}.visit-counter{font-size:11px}}
