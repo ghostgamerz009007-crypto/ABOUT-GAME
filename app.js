@@ -113,6 +113,29 @@ if($("#platformFilter"))$("#platformFilter").addEventListener("change",e=>{activ
 if($("#sortFilter"))$("#sortFilter").addEventListener("change",e=>{sortMode=e.target.value;renderGames()});
 if($("#resetFilters"))$("#resetFilters").addEventListener("click",()=>{activeGenre="all";activePlatform="all";sortMode="popular";$("#genreFilter").value="all";$("#platformFilter").value="all";$("#sortFilter").value="popular";renderGames()});
 if($("#clearLibrary"))$("#clearLibrary").addEventListener("click",()=>{saved=[];localStorage.setItem("gv-saved","[]");renderLibrary();renderGames();toast("Your library was cleared")});
-async function loadTrending(){activeGenre="all";if(!apiKey){currentGames=[...sampleGames].sort((a,b)=>Number(b.added||b.rating||0)-Number(a.added||a.rating||0));renderGenreOptions();renderGames();toast("Connect a RAWG key for live trending games.");return}grid.innerHTML='<div class="loading"><div class="spinner"></div>Loading trending games...</div>';try{const r=await fetch(`https://api.rawg.io/api/games?key=${encodeURIComponent(apiKey)}&ordering=-added&page_size=20`);if(!r.ok)throw new Error("Trending request failed");const data=await r.json();currentGames=(data.results||[]).map(normalizeGame);renderGenreOptions();renderGames();if(!currentGames.length)toast("No trending games returned.")}catch(e){toast("Could not load trending games.");renderGames()}}
+async function loadTrending(){
+ activeGenre="all";activePlatform="all";
+ grid.innerHTML='<div class="loading"><div class="spinner"></div>Loading popular games and their artwork...</div>';
+ try{
+  const r=await fetch("https://store.steampowered.com/api/featuredcategories/?cc=US&l=english");
+  if(!r.ok)throw new Error("Steam featured catalogue unavailable");
+  const data=await r.json();const items=[];
+  Object.values(data).forEach(section=>{if(section&&Array.isArray(section.items))items.push(...section.items)});
+  const steamGames=items.filter(g=>g.id&&g.name).map(g=>({
+   id:"steam-"+g.id,name:g.name,released:"",rating:0,genres:["Steam game"],platforms:["PC"],
+   cover_image:"https://cdn.akamai.steamstatic.com/steam/apps/"+g.id+"/library_600x900.jpg",
+   background_image:g.header_image||("https://cdn.akamai.steamstatic.com/steam/apps/"+g.id+"/header.jpg"),
+   description:"Popular Steam catalogue game. Open the details to visit its official Steam store page.",
+   website:"https://store.steampowered.com/app/"+g.id+"/",steam_appid:g.id
+  }));
+  const combined=[...sampleGames,...steamGames];
+  currentGames=combined.filter((g,i,a)=>a.findIndex(x=>String(x.id)===String(g.id))===i).map(normalizeGame);
+  renderGenreOptions();renderGames();
+  if(!steamGames.length)toast("Showing GameVerse catalogue.");
+ }catch(e){
+  currentGames=[...sampleGames].map(normalizeGame);renderGenreOptions();renderGames();
+  toast("Steam catalogue unavailable right now; showing saved GameVerse games.");
+ }
+}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["detailModal","settingsModal"].forEach(closeModal)});
 setTheme(localStorage.getItem("gv-theme")||"violet");renderGenreOptions();renderGames();renderLibrary();if(apiKey)loadTrending();
