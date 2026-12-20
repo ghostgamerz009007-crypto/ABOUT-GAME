@@ -138,4 +138,4 @@ async function loadTrending(){
  }
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["detailModal","settingsModal"].forEach(closeModal)});
-setTheme(localStorage.getItem("gv-theme")||"violet");renderGenreOptions();renderGames();renderLibrary();if(apiKey)loadTrending();
+setTheme(localStorage.getItem("gv-theme")||"violet");renderGenreOptions();renderGames();renderLibrary();loadTrending();
