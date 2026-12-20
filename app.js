@@ -154,5 +154,21 @@ async function loadTrending(){
   toast("Steam catalogue unavailable right now; showing saved GameVerse games.");
  }
 }
+async function updateVisitCounter(){
+ const countEl=$("#visitCount");
+ if(!countEl)return;
+ try{
+  const response=await fetch("https://api.counterapi.dev/v1/gameverse-public/visits/up");
+  if(!response.ok)throw new Error("Counter service unavailable");
+  const data=await response.json();
+  const total=data.count??data.value??data.data?.count;
+  if(typeof total!=="number")throw new Error("Counter response was unexpected");
+  countEl.textContent=total.toLocaleString();
+ }catch(error){
+  countEl.textContent="Unavailable";
+  countEl.title="The shared visit counter could not be reached. Please try again later.";
+ }
+}
+updateVisitCounter();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["detailModal","settingsModal"].forEach(closeModal)});
 setTheme(localStorage.getItem("gv-theme")||"violet");renderGenreOptions();renderGames();renderLibrary();loadTrending();
